@@ -32,29 +32,26 @@ export const problems = [
       "Each time the run length reaches at least k, count one window ending at this index.",
     ],
     complexity: { time: "O(n)", space: "O(1)" },
-    javaCode: `public class Solution {
-    public static int countIncreasingWindows(int[] yCoordinates, int k) {
-        if (yCoordinates == null || k <= 0 || k > yCoordinates.length) {
-            return 0;
-        }
-
+    javaCode: `class Solution {
+    public int countIncreasingWindows(int[] yCoordinates, int k) {
         int count = 0;
-        int streak = 0;
-
-        for (int i = 0; i < yCoordinates.length; i++) {
-            if (i > 0 && yCoordinates[i] > yCoordinates[i - 1]) {
+        int n = yCoordinates.length;
+        int streak = 1;
+        if (k == 1) {
+            return n; }
+        for( int i=1 ; i<n ; i++){
+            if(yCoordinates[i]>yCoordinates[i-1]){
                 streak++;
-            } else {
-                streak = 1; // Start a new strictly increasing run
             }
-
-            if (streak >= k) {
-                count++; // The k-length window ending at i is valid
+            else {
+                streak = 1 ;
+            }
+            if (streak >= k){
+                count++;
             }
         }
-
         return count;
-    }
+        }
 }`,
     visualizerKey: "increasing-windows",
   },
